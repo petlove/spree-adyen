@@ -5,6 +5,8 @@ module Spree
     class RecurringDetailsNotFoundError < StandardError; end
     class MissingCardSummaryError < StandardError; end
 
+    INVALID_MESSAGES = ['Falha na autorizacao', 'Falha na operacao', 'Credenciais Invalidas', 'Erro inesperado', 'Sistema indisponvel']
+
     included do
       preference :api_username, :string
       preference :api_password, :string
@@ -223,8 +225,6 @@ module Spree
 
           response
         end
-
-        INVALID_MESSAGES = ['Falha na autorizacao', 'Falha na operacao', 'Credenciais Invalidas', 'Erro inesperado', 'Sistema indisponvel']
 
         def invalid_message?(response)
           INVALID_MESSAGES.find { |message| response.refusal_reason_raw.to_s.include?(message) }.present?
